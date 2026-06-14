@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-06-14T23:26:34Z" agent="Codex" version="24.7.17" type="device">
+  <diagram name="Current-State Powder Flow" id="current_state">
+    <mxGraphModel dx="1426" dy="817" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p1_title" value="Current-State Powder Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="700" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_sub" value="Left-to-right view of parts, tables, labor handoffs, constraints, rework, and truck pressure. Edit station names and notes after floor review." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="62" width="1180" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s1" value="Incoming / Holding&#10;Parts staged&#10;Hot lists / missing parts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s2" value="Prep / Masking&#10;Mask, plug, wipe&#10;Ready for table build" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s3" value="Table Build / Pre-Hang&#10;Tables, racks, hooks&#10;Tooling check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s4" value="Line Load&#10;Feed conveyor&#10;Avoid gaps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s5" value="Washer / Dry-Off&#10;Wash, dry, timing&#10;Process constraint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s6" value="Powder Booth&#10;Spray / touch-up&#10;Color discipline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s7" value="Oven / Cure&#10;Cure window&#10;Line speed timing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s8" value="Unload / Cool Down&#10;Pull parts&#10;Protect finish" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s9" value="QC / Rework Check&#10;Defects / misses&#10;Accept or route back" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s10" value="Pack-Out&#10;Wrap / count / stage&#10;Labor pinch risk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_s11" value="Shipping / Truck Deadline&#10;Finished loads&#10;Customer pickup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="140" width="135" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s1" target="p1_s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s2" target="p1_s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s3" target="p1_s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s4" target="p1_s5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s5" target="p1_s6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s6" target="p1_s7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s7" target="p1_s8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s8" target="p1_s9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s9" target="p1_s10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_flow_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p1_s10" target="p1_s11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_missing" value="Missing parts&#10;Parts not in holding early enough" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_missing_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s1" target="p1_c_missing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_hot" value="Hot list override&#10;Breaks planned sequence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_hot_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s1" target="p1_c_hot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_tool" value="Tooling shortage&#10;Hooks / racks / fixtures unavailable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_tool_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s3" target="p1_c_tool">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_table" value="No table available&#10;Line waits or prep piles up" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_table_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s3" target="p1_c_table">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_color" value="Color change delay&#10;Booth setup / cleanup time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_color_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s6" target="p1_c_color">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_pack" value="Pack-out labor shortage&#10;Finished work piles up" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_pack_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s10" target="p1_c_pack">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_truck" value="Truck deadline pressure&#10;Pulls labor from upstream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="330" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_c_truck_link" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p1_s11" target="p1_c_truck">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_rework_loop" value="Rework back to Prep / Masking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=3;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="p1_s9" target="p1_s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_review_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="510" width="440" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_review_box_text" value="Floor review placeholders&#10;Current people assigned: ____&#10;People actually needed: ____&#10;Daily bottleneck: ____&#10;Rush-day change: ____&#10;Notes: ____" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="400" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_note" value="Read this page left to right. Orange shows waiting/constraint pressure. Red shows bottlenecks, rework, or urgent interruptions that can pull people away from the planned flow." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=0;fontColor=#444444;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="520" y="530" width="780" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_legend_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="530" width="170" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_normal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="564" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_txt_normal" value="Normal flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="563" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_wait" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="592" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_txt_wait" value="Waiting / constraint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="591" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_rework" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="620" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_txt_rework" value="Bottleneck / rework" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="619" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_done" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="648" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_txt_done" value="Finished / shipping" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="647" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_asset" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="676" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_leg_txt_asset" value="Asset / neutral area" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="675" width="190" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Labor Swimlane by Role" id="labor_swimlane">
+    <mxGraphModel dx="1426" dy="817" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p2_title" value="Labor Swimlane by Role" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="22" width="700" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_sub" value="Shows who touches the work before, during, and after the powder line, plus handoffs and staffing placeholders for floor review." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="60" width="1120" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_header_0" value="Before line" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="230" y="98" width="380" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_header_1" value="During line" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="630" y="98" width="450" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_header_2" value="After line" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="98" width="390" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_header_3" value="Review placeholders" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="98" width="240" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="144" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_0" value="Material Handler" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_0" value="Bring parts to holding&#10;Find missing parts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="150" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_0" value="Move tables/carts as needed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_0" value="Stage finished loads / truck support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="150" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_0" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="150" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_0" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_0" target="p2_d_0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_0" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_0" target="p2_a_0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="252" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_1" value="Masking / Prep" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="258" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_1" value="Mask, plug, wipe, inspect&#10;Flag missing info" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="258" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_1" value="Support rework return from QC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="258" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_1" value="Confirm prep notes for repeat jobs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="258" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_1" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="258" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_1" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_1" target="p2_d_1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_1" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_1" target="p2_a_1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_2" value="Table Crew" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="366" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_2" value="Build tables / pre-hang&#10;Confirm racks/hooks/tooling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="366" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_2" value="Keep line supplied with ready tables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="366" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_2" value="Clear blocked tables and reset assets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="366" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_2" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="366" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_2" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_2" target="p2_d_2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_2" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_2" target="p2_a_2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="468" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_3" value="Loaders" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="474" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_3" value="Receive ready tables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="474" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_3" value="Load line, avoid gaps&#10;Call table shortages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="474" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_3" value="Report load issues to supervisor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="474" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_3" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="474" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_3" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_3" target="p2_d_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_3" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_3" target="p2_a_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="576" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_4" value="Powder Operator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="582" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_4" value="Confirm color and job sequence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="582" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_4" value="Spray / touch-up&#10;Manage color change delay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="582" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_4" value="Flag booth-related rework causes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="582" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_4" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="582" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_4" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_4" target="p2_d_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_4" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_4" target="p2_a_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="684" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_5" value="Unload Crew" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="690" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_5" value="Plan for unload timing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="690" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_5" value="Unload and cool parts safely" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="690" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_5" value="Move to QC without blocking tables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="690" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_5" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="690" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_5" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_5" target="p2_d_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_5" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_5" target="p2_a_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="792" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_6" value="QC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="798" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_6" value="Review specs / known defects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="798" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_6" value="Spot-check urgent jobs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="798" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_6" value="Accept / reject / send rework back" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="798" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_6" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="798" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_6" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_6" target="p2_d_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_6" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_6" target="p2_a_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="900" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_7" value="Pack-Out" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="906" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_7" value="Prepare packaging materials" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="906" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_7" value="Pull approved parts as available" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="906" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_7" value="Wrap, count, stage, ship" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="906" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_7" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="906" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_7" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_7" target="p2_d_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_7" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_7" target="p2_a_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_lane_bg_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dddddd;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1008" width="1720" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_role_8" value="Supervisor" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1014" width="160" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_b_8" value="Set plan / hot list rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1014" width="360" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_d_8" value="Rebalance labor during constraints" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1014" width="400" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_a_8" value="Decide rush recovery and next-day needs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1014" width="350" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_p_8" value="Current people assigned: ____&#10;People actually needed: ____&#10;Pain points: ____&#10;Notes from floor review: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1014" width="220" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_1_8" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_b_8" target="p2_d_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_handoff_2_8" value="handoff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#999999;strokeWidth=1;fontSize=11;dashed=1;" edge="1" parent="1" source="p2_d_8" target="p2_a_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_bottom_note" value="Use this page to ask: who needs to be ahead of the line, who must stay with the line, and who gets pulled downstream when pack-out or shipping pressure spikes?" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontColor=#444444;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1140" width="1180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_legend_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1100" width="170" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_normal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1134" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_txt_normal" value="Normal flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="1133" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_wait" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1162" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_txt_wait" value="Waiting / constraint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="1161" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_rework" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1190" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_txt_rework" value="Bottleneck / rework" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="1189" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_done" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1218" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_txt_done" value="Finished / shipping" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="1217" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_asset" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1246" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_leg_txt_asset" value="Asset / neutral area" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1388" y="1245" width="190" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Table / Cart / Rack Movement Map" id="movement_map">
+    <mxGraphModel dx="1426" dy="817" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p3_title" value="Table / Cart / Rack Movement Map" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="22" width="840" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_sub" value="Tracks table/cart/rack life through the operation. This is the key page for explaining why labor feels short when assets, tooling, carts, racks, or pack-out get out of phase." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="60" width="1320" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_empty" value="Empty Tables&#10;Available assets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_build" value="Tables Being Built&#10;Table crew + tooling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_wait_line" value="Tables Waiting for Line&#10;Ready but queued" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_on_line" value="Tables on Line&#10;Washer / booth / oven" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_cooling" value="Tables Cooling&#10;Unload area" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_wait_qc" value="Tables Waiting for QC&#10;Inspection queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="160" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_wait_pack" value="Tables Waiting for Pack-Out&#10;Approved / unwrapped" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="430" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_blocked" value="Blocked Tables&#10;Missing info, rework, no labor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="430" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_tomorrow" value="Tables Needed Tomorrow&#10;Pre-build / protect capacity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="430" width="190" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_empty_p3_build" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_empty" target="p3_build">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_build_p3_wait_line" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_build" target="p3_wait_line">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_wait_line_p3_on_line" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_wait_line" target="p3_on_line">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_on_line_p3_cooling" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_on_line" target="p3_cooling">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_cooling_p3_wait_qc" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_cooling" target="p3_wait_qc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_wait_qc_p3_wait_pack" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_wait_qc" target="p3_wait_pack">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_pack_to_empty" value="table returns empty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="p3_wait_pack" target="p3_empty">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_block_from_build" value="blocked by tooling / missing parts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p3_build" target="p3_blocked">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_block_from_qc" value="QC hold / rework" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p3_wait_qc" target="p3_blocked">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_tomorrow_to_build" value="pre-build plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p3_tomorrow" target="p3_build">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_block_release" value="released after fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p3_blocked" target="p3_wait_line">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icons_title" value="Movable / Editable Icons" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="690" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_0" value="People" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="740" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_0" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="804" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_1" value="Tables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="740" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_1" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="804" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_2" value="Carts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="550" y="740" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_2" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="804" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_3" value="Racks" style="shape=process;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="740" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_3" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="804" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_4" value="Forklift" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="860" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_4" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="924" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_5" value="Hot jobs" style="shape=tag;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="860" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_5" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="924" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_6" value="Bottlenecks" style="shape=mxgraph.basic.octagon;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="550" y="860" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_6" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="550" y="924" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_7" value="Waiting zones" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="860" width="130" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_icon_note_7" value="Drag copies onto stuck areas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="924" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_phase_panel" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="720" width="610" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_phase_title" value="Out-of-phase signals to verify" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="740" width="560" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_phase_text" value="Tables built but no line capacity: ____&#10;Line running but no ready tables: ____&#10;QC waiting while unload backs up: ____&#10;Pack-out full, tables cannot return: ____&#10;Tooling/racks/carts not where labor needs them: ____&#10;Tomorrow needs tables while today is still blocked: ____" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="780" width="550" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_legend_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1000" width="170" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_normal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1034" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_txt_normal" value="Normal flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="1033" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_wait" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1062" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_txt_wait" value="Waiting / constraint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="1061" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_rework" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1090" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_txt_rework" value="Bottleneck / rework" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="1089" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_done" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1118" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_txt_done" value="Finished / shipping" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="1117" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_asset" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="1146" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_leg_txt_asset" value="Asset / neutral area" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1538" y="1145" width="190" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Bottleneck / Rush Job Map + Staffing Scenarios" id="bottleneck_staffing">
+    <mxGraphModel dx="1426" dy="817" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p4_title" value="Bottleneck / Rush Job Map + Staffing Scenarios" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="22" width="980" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_sub" value="Maps common disruption points and gives staffing scenario boxes for minimum, normal, heavy pack-out, rush-job, and absence recovery days." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="60" width="1320" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_center" value="Planned powder schedule&#10;Week already built" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="250" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_0" value="Hot lists" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="160" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_0" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_1" value="Missing parts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_1" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_2" value="Tooling shortage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="610" y="120" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_2" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_3" value="Color change" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="120" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_3" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_4" value="Rework" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="120" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_4" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_5" value="Customer truck deadline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="160" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_5" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_6" value="Absences" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="380" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_6" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_7" value="Pack-out pileups" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="430" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_7" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_8" value="Parts not in holding early enough" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="650" y="460" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_8" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_9" value="Schedule changes after the week is already built" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="460" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_edge_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;strokeWidth=2;fontSize=11;dashed=1;" edge="1" parent="1" source="p4_dis_9" target="p4_center">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_dis_note" value="Use red items for recurring labor/flow breakers. Use orange items for waiting, sequencing, or planning pressure that may become a bottleneck." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#444444;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="370" width="350" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_title" value="Staffing Scenarios" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="420" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_0" value="Minimum Day&#10;&#10;People assigned: ____&#10;People actually needed: ____&#10;Primary bottleneck: ____&#10;Risk level: ____&#10;Notes: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="670" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_1" value="Normal Day&#10;&#10;People assigned: ____&#10;People actually needed: ____&#10;Primary bottleneck: ____&#10;Risk level: ____&#10;Notes: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="670" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_2" value="Heavy Pack-Out Day&#10;&#10;People assigned: ____&#10;People actually needed: ____&#10;Primary bottleneck: ____&#10;Risk level: ____&#10;Notes: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="670" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_3" value="Rush Job Day&#10;&#10;People assigned: ____&#10;People actually needed: ____&#10;Primary bottleneck: ____&#10;Risk level: ____&#10;Notes: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="670" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_scen_4" value="Absence Recovery Day&#10;&#10;People assigned: ____&#10;People actually needed: ____&#10;Primary bottleneck: ____&#10;Risk level: ____&#10;Notes: ____" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="670" width="300" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_review" value="Floor review: mark which scenario matches the last five workdays, then compare where labor was planned versus where labor was actually pulled." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontColor=#444444;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="920" width="900" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_legend_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1020" width="170" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_normal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1054" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_txt_normal" value="Normal flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1053" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_wait" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1082" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_txt_wait" value="Waiting / constraint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1081" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_rework" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1110" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_txt_rework" value="Bottleneck / rework" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1109" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_done" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1138" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_txt_done" value="Finished / shipping" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1137" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_asset" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1166" width="28" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_leg_txt_asset" value="Asset / neutral area" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=0;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="1165" width="190" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_symbols" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1010" width="760" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_symbols_title" value="Symbols" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontStyle=1;fontColor=#333333;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1030" width="120" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_sym_person" value="Person" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="1070" width="95" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_sym_table" value="Table / cart / rack" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="570" y="1070" width="130" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_sym_hot" value="Hot job" style="shape=tag;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="725" y="1070" width="105" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_sym_block" value="Bottleneck" style="shape=mxgraph.basic.octagon;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="855" y="1070" width="120" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_symbols_note" value="Duplicate these symbols when reviewing the map with the floor team. Keep notes short and specific enough to act on." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=0;fontColor=#666666;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1130" width="700" height="42" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
