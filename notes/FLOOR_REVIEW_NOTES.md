@@ -48,6 +48,20 @@ Use this checklist during the floor walkthrough. Update the notes after talking 
 - Tables blocked before pack-out:
 - Tables needed tomorrow:
 
+## Plant Layout Underlay Review
+
+- [ ] Confirm powder area location
+- [ ] Confirm e-coat system location
+- [ ] Confirm racking areas
+- [ ] Confirm pack-out / packaging storage location
+- [ ] Confirm truck load/unload zone
+- [ ] Mark where tables get stuck
+- [ ] Mark where carts/racks get stuck
+- [ ] Mark where people are usually short
+- [ ] Mark where hot jobs enter the flow
+- [ ] Mark where QC actually happens
+- [ ] Mark where rework physically goes
+
 ## Bottleneck Notes
 
 - Daily bottlenecks:

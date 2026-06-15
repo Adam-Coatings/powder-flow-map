@@ -26,6 +26,17 @@ The diagram is stored as editable draw.io XML. Do not replace it with a PNG, SVG
 4. **Bottleneck / Rush Job Map + Staffing Scenarios**  
    A disruption map plus scenario boxes for Minimum Day, Normal Day, Heavy Pack-Out Day, Rush Job Day, and Absence Recovery Day. Use this page to compare planned staffing against what the floor actually needs under different conditions.
 
+5. **Plant Layout Underlay**  
+   A plant floor-plan page with the image embedded directly into the draw.io file. The floor plan sits on the locked **Floor Plan Underlay** layer at reduced opacity, and the starter palette sits on the **Powder Flow Overlay** layer.
+
+## Plant Layout Underlay
+
+The floor plan from `assets/plant-layout-underlay.jpg` is embedded into the draw.io XML as a base64 data URI, so the diagram remains portable even when opened away from this repo.
+
+During review, move or copy the overlay shapes on the **Powder Flow Overlay** layer onto the layout to mark people, tables, carts, racks, bottlenecks, hot jobs, wait zones, QC points, and pack-out points.
+
+The **Floor Plan Underlay** layer should stay locked and should not be edited during normal floor review. Adjust the underlay only when replacing or correcting the plant layout itself.
+
 ## How To Review
 
 Open the `.drawio` file with Adam, a supervisor, and floor leads. Walk through the pages in order:
@@ -33,8 +44,9 @@ Open the `.drawio` file with Adam, a supervisor, and floor leads. Walk through t
 1. Confirm the station names and order of operations.
 2. Mark where work waits, backs up, or gets reworked.
 3. Move or duplicate the table/cart/rack icons on page 3 to show the real asset flow.
-4. Fill in the staffing placeholders with current people assigned and people actually needed.
-5. Record floor findings in `notes/FLOOR_REVIEW_NOTES.md`.
+4. Use page 5 to place overlay markers directly onto the plant floor plan.
+5. Fill in the staffing placeholders with current people assigned and people actually needed.
+6. Record floor findings in `notes/FLOOR_REVIEW_NOTES.md`.
 
 ## Future Edits
 
