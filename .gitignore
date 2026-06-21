@@ -1,0 +1,7 @@
+# never commit the source data or secrets
+*.accdb
+.env
+*.env
+CORE_DB_URL*
+__pycache__/
+*.pyc
