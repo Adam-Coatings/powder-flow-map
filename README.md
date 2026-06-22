@@ -1,5 +1,10 @@
 # Core — Plateshop Mirror (Block 1)
 
+> **Agents & LLMs — start here:** read [`plant_knowledge.md`](plant_knowledge.md) **first, every session.**
+> It's the operational "working bible" for Creative Coatings — what the Core tables mean, how the plant
+> actually runs, which numbers are real vs. capture artifacts, and the calibration checks to run on each
+> new snapshot before trusting anything.
+
 Nightly **read-only** mirror of the Plateshop ERP (`ps29_be.accdb`) into the Supabase
 `Core` project (schemas `mirror.*`, `ref.*`, `ops.*`). Downstream products (flow board,
 scheduler, scan, AI) bind to `mirror.*` — never to the Access file directly.
