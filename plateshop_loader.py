@@ -41,6 +41,9 @@ import sys
 import json
 import argparse
 import subprocess
+import re
+import html as _html
+import calendar
 from datetime import datetime, date, timezone
 
 # --------------------------------------------------------------------------
@@ -95,6 +98,194 @@ def c_ts(v):
         except ValueError:
             continue
     return None  # unparseable date -> NULL + flagged in QA, never a guess
+
+
+# --------------------------------------------------------------------------
+# Block 2 - Active Part Spec Library: parse + activity + coverage
+#   Parses the two tblParts memo blobs (Finish, SpecialInstructions) per the
+#   proven rules. Blank stays blank (None) - never guess a field.
+# --------------------------------------------------------------------------
+XREF_PREFIXES = ["MERC", "VOLVO", "PRINT", "GREDE", "MEC", "HILL", "MANCOR", "GB", "HEND"]
+
+_RE_PCS_TOOL   = re.compile(r"(\d+)\s*PC\s*/\s*TOOL", re.I)
+_RE_SPACING    = re.compile(r"SPACING\s*([\d.]+)", re.I)
+_RE_PCS_LB     = re.compile(r"([\d.]+)\s*PC\s*/\s*LB", re.I)
+_RE_BOX        = re.compile(r"(\d+)\s*X\s*(\d+)\s*X\s*(\d+)", re.I)
+_RE_MIL        = re.compile(r"([\d.]+)\s*-\s*([\d.]+)\s*MIL", re.I)
+_RE_MILRANGE   = re.compile(r"([\d.]+)\s*-\s*([\d.]+)")
+_RE_POWDERTOOL = re.compile(r"^([A-Z0-9 ]+?TOOL)\b")
+_RE_PRICE      = re.compile(r"FROM\s*\$?\s*([\d.]+)\s*TO\s*\$?\s*([\d.]+)", re.I)
+_RE_TAGS       = re.compile(r"<[^>]+>")
+_RE_WS         = re.compile(r"\s+")
+
+PART_SPEC_COLS = [
+    "part_id", "part_number", "customer_listid",
+    "color_code", "color_name", "powder_mil", "ecoat_material", "ecoat_mil",
+    "is_masked", "mask_spec", "pcs_per_lb", "box_dims", "packout",
+    "powder_tool", "pcs_per_tool", "spacing",
+    "price_changes", "xref", "raw_finish", "raw_special",
+]
+
+# Coverage gate (build-plan §6): lo = floor, hi = ceiling (None = no ceiling).
+SPEC_TOLERANCE = {
+    "color_code": (98, None), "color_name": (85, None), "powder_mil": (85, None),
+    "packout": (78, None), "mask_spec": (15, 22),
+}
+# Reported but NOT gated (sparse by design -> Phase-2 backfill from Part Master J-T).
+SPEC_REPORT_ONLY = ["ecoat_material", "price_changes", "xref",
+                    "powder_tool", "pcs_per_tool", "spacing"]
+
+
+def _flines(t):
+    return [ln.strip() for ln in (t or "").replace("\r", "\n").split("\n") if ln.strip()]
+
+
+def parse_finish(finish, product_code):
+    """Extract coating identity / masking / pack-out / tooling from tblParts.Finish."""
+    out = {k: None for k in (
+        "color_name", "powder_mil", "ecoat_material", "ecoat_mil", "mask_spec",
+        "pcs_per_lb", "box_dims", "packout", "powder_tool", "pcs_per_tool", "spacing")}
+    out["color_code"] = c_text(product_code)
+    out["is_masked"] = False
+    lines = _flines(finish)
+    up = (finish or "").upper()
+
+    for ln in lines:                                   # mask_spec / is_masked
+        if "MASK" in ln.upper():
+            out["mask_spec"] = ln
+            out["is_masked"] = True
+            break
+    m = _RE_PCS_TOOL.search(up)                         # pcs_per_tool
+    if m:
+        out["pcs_per_tool"] = int(m.group(1))
+    m = _RE_SPACING.search(up)                          # spacing
+    if m:
+        try: out["spacing"] = float(m.group(1))
+        except ValueError: pass
+    for ln in lines:                                   # powder_tool (leading "...TOOL")
+        m = _RE_POWDERTOOL.match(ln.upper())
+        if m:
+            out["powder_tool"] = m.group(1).strip()
+            break
+    m = _RE_PCS_LB.search(up)                           # pcs_per_lb
+    if m:
+        try: out["pcs_per_lb"] = float(m.group(1))
+        except ValueError: pass
+    m = _RE_BOX.search(up)                              # box_dims
+    if m:
+        out["box_dims"] = f"{m.group(1)}x{m.group(2)}x{m.group(3)}"
+    for ln in lines:                                   # ecoat material / mil
+        u = ln.upper()
+        if "POWERCRON" in u or u.startswith("EC "):
+            out["ecoat_material"] = ln
+            mm = _RE_MIL.search(u)
+            if mm:
+                out["ecoat_mil"] = f"{mm.group(1)}-{mm.group(2)}"
+            break
+    pc = (product_code or "").strip()                  # color_name + powder_mil (line w/ ProductCode)
+    if pc:
+        for ln in lines:
+            i = ln.upper().find(pc.upper())
+            if i >= 0:
+                name = ln[:i].strip(" -:\t|")
+                if name:
+                    out["color_name"] = name
+                mm = _RE_MIL.search(ln.upper()) or _RE_MILRANGE.search(ln)
+                if mm:
+                    out["powder_mil"] = f"{mm.group(1)}-{mm.group(2)}"
+                break
+    pk = [ln for ln in lines if ln.upper().startswith("PACK OUT")]   # packout
+    if pk:
+        out["packout"] = " | ".join(pk)
+    return out
+
+
+def parse_special(special):
+    """Strip HTML, pull price-change history and customer cross-refs from SpecialInstructions."""
+    raw = special or ""
+    txt = _RE_TAGS.sub(" ", raw).replace("&nbsp;", " ")
+    txt = _html.unescape(txt)
+    txt = _RE_WS.sub(" ", txt).strip()
+    price = None
+    pcs = _RE_PRICE.findall(txt.upper())
+    if pcs:
+        price = "; ".join(f"${a}->${b}" for a, b in pcs)
+    xrefs = []
+    U = txt.upper()
+    for pfx in XREF_PREFIXES:
+        for m in re.finditer(rf"\b{pfx}\b\s*[:#]?\s*([A-Z0-9][A-Z0-9\-]+)", U):
+            xrefs.append(f"{pfx}:{m.group(1)}")
+    xref = "; ".join(dict.fromkeys(xrefs)) if xrefs else None    # dedupe, keep order
+    return {"price_changes": price, "xref": xref, "raw_special": (txt or None)}
+
+
+def _minus_months(d, n):
+    y, m = d.year, d.month - n
+    while m <= 0:
+        m += 12
+        y -= 1
+    return date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
+
+
+def compute_activity(loaded, load_date):
+    """last_activity per part_id from capture_events (future-dated excluded); active set = 18-mo rule."""
+    cols, rows = loaded["mirror.capture_events"]
+    pi, ci = cols.index("part_id"), cols.index("capture_date")
+    last = {}
+    for r in rows:
+        pid, cd = r[pi], r[ci]
+        if pid is None or cd is None:
+            continue
+        d = cd.date() if hasattr(cd, "date") else cd
+        if d > load_date:                              # exclude future-dated capture rows
+            continue
+        if pid not in last or d > last[pid]:
+            last[pid] = d
+    cutoff = _minus_months(load_date, 18)
+    active = {pid for pid, d in last.items() if d >= cutoff}
+    return last, active
+
+
+def build_part_spec(accdb, active_ids):
+    """Parse tblParts memo blobs into part_spec rows for active parts. Returns (cols, rows, orphans)."""
+    rows = []
+    seen = set()
+    for src in accdb_rows(accdb, "tblParts"):
+        pid = c_int(src.get("ID", ""))
+        if pid is None or pid not in active_ids:
+            continue
+        seen.add(pid)
+        f = parse_finish(src.get("Finish", ""), src.get("ProductCode", ""))
+        s = parse_special(src.get("SpecialInstructions", ""))
+        rows.append((
+            pid, c_text(src.get("PartNumber", "")), c_text(src.get("CustomerID", "")),
+            f["color_code"], f["color_name"], f["powder_mil"], f["ecoat_material"], f["ecoat_mil"],
+            f["is_masked"], f["mask_spec"], f["pcs_per_lb"], f["box_dims"], f["packout"],
+            f["powder_tool"], f["pcs_per_tool"], f["spacing"],
+            s["price_changes"], s["xref"], c_text(src.get("Finish", "")), s["raw_special"],
+        ))
+    orphans = sorted(active_ids - seen)                # active ledger PartIDs with no tblParts row
+    return PART_SPEC_COLS, rows, orphans
+
+
+def spec_coverage(cols, rows):
+    n = len(rows) or 1
+    cov = {}
+    for fld in list(SPEC_TOLERANCE) + SPEC_REPORT_ONLY:
+        i = cols.index(fld)
+        present = sum(1 for r in rows if r[i] not in (None, "", False))
+        cov[fld] = round(100.0 * present / n, 1)
+    return cov
+
+
+def coverage_fails(cov):
+    fails = []
+    for fld, (lo, hi) in SPEC_TOLERANCE.items():
+        v = cov.get(fld, 0.0)
+        if v < lo or (hi is not None and v > hi):
+            bound = f">={lo}%" if hi is None else f"{lo}-{hi}%"
+            fails.append(f"{fld} {v}% (need {bound})")
+    return fails
 
 
 # --------------------------------------------------------------------------
@@ -361,28 +552,46 @@ def run_qa(loaded):
 # --------------------------------------------------------------------------
 # Load (DB)
 # --------------------------------------------------------------------------
-def load_to_db(db_url, loaded, source_file, started, verdict, flags, counts):
+def load_to_db(db_url, loaded, source_file, started, verdict, flags, counts,
+               part_spec, part_activity):
     import psycopg  # lazy import - not needed for --dry-run
 
+    spec_cols, spec_rows = part_spec
     with psycopg.connect(db_url, autocommit=False) as conn:
         with conn.cursor() as cur:
-            # truncate spine + dims in dependency-free order (no inter-table FKs)
-            for table in loaded:
-                cur.execute(f"truncate {table};")
+            # truncate part_spec together with the spine in ONE statement: it
+            # FK-references parts(id), and a referenced table can only be truncated
+            # if its referencing table is truncated in the same command (no CASCADE needed)
+            cur.execute("truncate " + ", ".join(list(loaded.keys()) + ["mirror.part_spec"]) + ";")
             # COPY each
             for table, (cols, rows) in loaded.items():
                 collist = ", ".join(cols)
                 with cur.copy(f"copy {table} ({collist}) from stdin") as cp:
                     for row in rows:
                         cp.write_row(row)
-            # QA receipt
+            # active flags on mirror.parts (Python is canonical; pushed via temp table)
+            cur.execute("create temp table _act (id bigint primary key, la date) on commit drop;")
+            with cur.copy("copy _act (id, la) from stdin") as cp:
+                for pid, d in part_activity.items():
+                    cp.write_row((pid, d))
+            cur.execute(
+                "update mirror.parts p set last_activity_date = _act.la, "
+                "is_active = (_act.la >= (current_date - interval '18 months')) "
+                "from _act where _act.id = p.id;")
+            # parsed spec library (active parts only)
+            collist = ", ".join(spec_cols)
+            with cur.copy(f"copy mirror.part_spec ({collist}) from stdin") as cp:
+                for row in spec_rows:
+                    cp.write_row(row)
+            # QA receipt (de-duplicate the verdict prefix already carried by each flag)
+            clean = [f[len(verdict) + 2:] if f.startswith(verdict + ": ") else f for f in flags]
+            health = f"{verdict}: " + ("; ".join(clean) if clean else "all checks passed")
             cur.execute(
                 "insert into ops.mirror_load_log "
                 "(load_started_at, load_finished_at, source_file, rows_loaded, flags, status, health_verdict) "
                 "values (%s, %s, %s, %s, %s, %s, %s)",
                 (started, datetime.now(timezone.utc), source_file,
-                 json.dumps(counts), json.dumps(flags), "loaded",
-                 f"{verdict}: " + ("; ".join(flags) if flags else "all checks passed")),
+                 json.dumps(counts), json.dumps(flags), "loaded", health),
             )
         conn.commit()
 
@@ -431,8 +640,40 @@ def main():
 
     verdict, flags, counts = run_qa(loaded)
 
+    # --- Block 2: Active Part Spec Library (parse stage, runs every load) ---
+    load_date = date.today()
+    part_activity, active_ids = compute_activity(loaded, load_date)
+    spec_cols, spec_rows, orphans = build_part_spec(args.accdb, active_ids)
+    cov = spec_coverage(spec_cols, spec_rows)
+    cov_fails = coverage_fails(cov)
+
+    counts["mirror.part_spec"] = len(spec_rows)
+    counts["_active_parts"] = len(active_ids)
+    counts["_spec_coverage_pct"] = cov
+    if orphans:
+        flags.append(f"YELLOW: {len(orphans)} active ledger PartIDs with no tblParts row "
+                     f"(orphans, logged not dropped)")
+    if cov_fails:
+        flags.append("RED: parse coverage outside tolerance: " + "; ".join(cov_fails))
+    verdict = "RED" if any(f.startswith("RED") for f in flags) else \
+              "YELLOW" if flags else "GREEN"
+
     print(f"\n  Loaded/Unloaded variance : {counts.get('_loaded_vs_unloaded_pct','-')}%  (expected ~0.6%)")
     print(f"  Grede entities           : {counts.get('_grede_entities','-')}")
+    print(f"  Active parts (18-mo)     : {len(active_ids):,}   -> mirror.part_spec {len(spec_rows):,} rows")
+    print("\n  --- Part-spec parse coverage (active parts) ---")
+    gate = "PASS"
+    for fld in SPEC_TOLERANCE:
+        lo, hi = SPEC_TOLERANCE[fld]
+        bound = f">={lo}%" if hi is None else f"{lo}-{hi}%"
+        ok = not (cov[fld] < lo or (hi is not None and cov[fld] > hi))
+        if not ok:
+            gate = "FAIL"
+        print(f"     {fld:<14} {cov[fld]:>5.1f}%   need {bound:<8} {'ok' if ok else 'OUT'}")
+    print("     -- report-only (Phase-2 backfill) --")
+    for fld in SPEC_REPORT_ONLY:
+        print(f"     {fld:<14} {cov[fld]:>5.1f}%")
+    print(f"\n  PARSE GATE               : {gate}")
     print(f"  HEALTH VERDICT           : {verdict}")
     for f in flags:
         print(f"     - {f}")
@@ -441,7 +682,8 @@ def main():
         print("\n  DRY-RUN complete - no database touched. Plateshop file untouched (read-only).\n")
         return
 
-    load_to_db(db_url, loaded, src_name, started, verdict, flags, counts)
+    load_to_db(db_url, loaded, src_name, started, verdict, flags, counts,
+               (spec_cols, spec_rows), part_activity)
     print(f"\n  COMMITTED to Core. Receipt written to ops.mirror_load_log. Verdict: {verdict}\n")
 
 

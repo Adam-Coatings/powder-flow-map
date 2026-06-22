@@ -40,3 +40,21 @@ python plateshop_loader.py             # full truncate + COPY load into Core
 - `tblDeliveryTicket` primary key is **`DeliveryTicketID`** (not `ID`).
 - Stage lives in `Finish`, not `ProcessStep`; normalized via `ref.stage_map`.
 - `CustomerID` everywhere is a QuickBooks ListID GUID — resolve names via `mirror.customers`.
+
+## Block 2 — Active Part Spec Library
+
+Schema: `migrations/part_spec_library_v1.sql` (applied to `Core`; bind, don't re-apply).
+Adds `mirror.parts.is_active` / `last_activity_date` (18-month rule from `capture_events`),
+`mirror.part_spec` (coating identity, masking, pack-out, price history, xref — parsed from
+the `tblParts.Finish` and `tblParts.SpecialInstructions` memo blobs), and the consumption
+view **`v_part_library`** (apps read this, never the raw tables).
+
+The parse runs as a stage of `plateshop_loader.py` (every load, same transaction, truncate +
+reload, active parts only). Each run prints a coverage table and an objective **PARSE GATE**;
+coverage tolerances (build-plan §6): color_code ≥98 · color_name ≥85 · powder_mil ≥85 ·
+packout ≥78 · mask_spec 15–22%. Raw blobs (`raw_finish`, `raw_special`) are kept so the parse
+can be re-run/improved without re-reading Access.
+
+**Phase-2 backfill (not built):** tooling geometry (`powder_tool/pcs_per_tool/spacing`) from the
+Part Master J–T join; `xref` prefix generalization; `color_name` lift incl. the `powder_mil`
+false-positive when `ProductCode` is `NNNN-NNNN` (~10 rows / 0.6%).
